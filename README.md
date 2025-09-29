@@ -60,31 +60,19 @@ bun dev
 
 5. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Project Structure
+## Key Project Structure
+
+The markdown conversion functionality focuses on two main components:
 
 ```
 next-agentic-md/
 ├── src/
-│   └── app/
-│       ├── _md/                 # Markdown processing routes
-│       │   └── [[...path]]/
-│       │       └── route.ts     # Dynamic markdown handler
-│       ├── docs/                # Documentation pages
-│       │   ├── layout.tsx       # Docs navigation layout
-│       │   ├── page.tsx         # Main docs page
-│       │   ├── getting-started/ # Getting started guide
-│       │   ├── routing/         # Routing documentation
-│       │   ├── components/      # Components guide
-│       │   ├── data-fetching/   # Data fetching guide
-│       │   ├── api-routes/      # API routes guide
-│       │   ├── styling/         # Styling guide
-│       │   └── deployment/      # Deployment guide
-│       ├── globals.css          # Global styles
-│       ├── layout.tsx           # Root layout
-│       └── page.tsx             # Home page
-├── middleware.ts                # Custom middleware for .md routing
-├── next.config.js              # Next.js configuration
-└── README.md                   # This file
+│   ├── app/
+│   │   └── md/                  # Markdown processing routes
+│   │       └── [[...path]]/
+│   │           └── route.ts     # Dynamic markdown handler
+│   └── middleware.ts            # Custom middleware for .md routing
+└── ... (standard Next.js files)
 ```
 
 ## How Markdown Routing Works
@@ -93,46 +81,41 @@ The application uses custom middleware to automatically handle markdown files:
 
 1. **URL Detection**: When a user visits a URL ending with `.md` (e.g., `/docs/guide.md`)
 2. **Middleware Processing**: The middleware intercepts the request and removes the `.md` extension
-3. **Route Rewriting**: The request is rewritten to `/_md/docs/guide` 
-4. **Dynamic Handling**: The catch-all route at `_md/[[...path]]` processes the markdown content
+3. **Route Rewriting**: The request is rewritten to `/md/docs/guide` 
+4. **Dynamic Handling**: The catch-all route at `md/[[...path]]` processes the markdown content
 
 ### Example Usage
 
 ```
 User visits: https://yoursite.com/documentation/setup.md
 ↓ Middleware processes
-Internal route: /_md/documentation/setup
+Internal route: /md/documentation/setup
 ↓ Route handler processes
 Returns: Processed markdown content
 ```
 
-## Documentation
-
-Visit `/docs` to access the comprehensive Next.js documentation including:
-
-- **Getting Started**: Installation and setup guide
-- **Routing**: App Router, dynamic routes, and navigation
-- **Components**: Server and Client Components best practices
-- **Data Fetching**: Caching, revalidation, and fetching strategies
-- **API Routes**: Building REST endpoints with Route Handlers
-- **Styling**: CSS Modules, Tailwind CSS, and theming
-- **Deployment**: Vercel, Docker, and self-hosting options
-
 ## Development
 
-### Key Files
+### Core Components
 
-- `middleware.ts`: Handles automatic `.md` URL routing
-- `src/app/_md/[[...path]]/route.ts`: Processes markdown requests
-- `src/app/docs/`: Contains all documentation pages
-- `src/app/docs/layout.tsx`: Provides navigation for documentation
+- **`src/middleware.ts`**: Intercepts URLs ending with `.md` and rewrites them to the markdown handler
+- **`src/app/md/[[...path]]/route.ts`**: Processes the rewritten requests and handles markdown content
 
-### Adding New Documentation
+### Adding Markdown Content
 
-1. Create a new folder in `src/app/docs/your-topic/`
-2. Add a `page.tsx` file with your content
-3. Update the navigation in `src/app/docs/layout.tsx`
-4. Use theme-aware colors (`bg-background`, `text-foreground`, etc.)
+1. Create your markdown files anywhere in your project or external source
+2. Visit the URL with `.md` extension (e.g., `/content/my-file.md`)
+3. The middleware will automatically route to the markdown handler
+4. Customize the markdown processing in `src/app/md/[[...path]]/route.ts`
+
+### Customizing the Markdown Handler
+
+The route handler at `src/app/md/[[...path]]/route.ts` currently returns a simple "Hello World" message. You can modify it to:
+
+- Read actual markdown files from the filesystem
+- Fetch markdown content from a CMS or API
+- Parse and render markdown to HTML
+- Add custom styling and components
 
 ## Environment Variables
 
